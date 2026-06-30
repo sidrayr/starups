@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopFlow | Premium Store Demo</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --accent: #ff6b6b;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* [STRICT RULE] NO INTERACTIVITY */
+        a, button, input, select, textarea, .interactive-item {
+            pointer-events: none !important;
+            cursor: default !important;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- [1] NAVBAR --- */
+        nav {
+            height: 70px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cart-icon {
+            position: relative;
+            color: var(--primary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .btn-login {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        /* --- [2] HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            padding: 6rem 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .floating-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            width: 280px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: rotate(6deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(6deg) translateY(0px); }
+            50% { transform: rotate(6deg) translateY(-20px); }
+        }
+
+        .card-img {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-info h4 {
+            color: var(--primary);
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-info p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-price {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        /* --- [3] CATEGORIES ROW --- */
+        .categories {
+            padding: 4rem 0;
+        }
+
+        .cat-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        .cat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .cat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            color: white;
+        }
+
+        .cat-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .cat-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* --- [4] FEATURED PRODUCTS --- */
+        .featured {
+            padding: 4rem 0;
+            background: var(--surface);
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .prod-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 1.25rem;
+            transition: all 0.3s;
+        }
+
+        .prod-img-box {
+            aspect-ratio: 1;
+            border-radius: 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .prod-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .rating {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 1rem;
+            color: #fbbf24;
+        }
+
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .price-sale {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .price-orig {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .btn-add {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 0.875rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* --- [5] PROMO BANNER --- */
+        .promo-banner {
+            background: var(--accent);
+            padding: 3rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .promo-content h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .timer-val {
+            font-size: 2rem;
+            font-weight: 900;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            min-width: 80px;
+        }
+
+        .timer-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        /* --- [6] TESTIMONIALS --- */
+        .testimonials {
+            padding: 6rem 0;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .test-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin: 0 auto 1.25rem;
+        }
+
+        .test-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .test-text {
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* --- [7] FOOTER --- */
+        footer {
+            background: #111827;
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-col p {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul li {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul li a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .newsletter {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter input {
+            background: #1f2937;
+            border: 1px solid #374151;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            flex: 1;
+            color: white;
+        }
+
+        .newsletter .btn-sq {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { display: flex; flex-direction: column; align-items: center; }
+            .hero-btns { justify-content: center; }
+            .hero-visual { display: none; }
+            .prod-grid, .test-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .search-box { display: none; }
+            .cat-row { grid-template-columns: repeat(3, 1fr); }
+            .hero h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 480px) {
+            .prod-grid, .test-grid, .cat-row, .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- [1] NAVBAR -->
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">
+                <i data-lucide="shopping-bag"></i>
+                ShopFlow
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Products</a>
+                <a href="#">Categories</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i data-lucide="search" style="width:16px"></i>
+                    <span>Search Products...</span>
+                </div>
+                <div class="cart-icon">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-badge">3</span>
+                </div>
+                <div class="btn-login">Login</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- [2] HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Shop The Future</h1>
+                <p>Premium products delivered to your door. Experience the best in tech, fashion, and lifestyle with ShopFlow.</p>
+                <div class="hero-btns">
+                    <div class="btn btn-primary">Shop Now</div>
+                    <div class="btn btn-secondary">View Deals</div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <div class="card-img">
+                        <i data-lucide="smartphone" style="width:80px;height:80px;color:#ec4899"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4>Phonex Ultra</h4>
+                        <p>Latest Tech</p>
+                        <div class="card-price">$1,099</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [3] CATEGORIES ROW -->
+    <section class="categories container">
+        <div class="cat-row">
+            <div class="cat-card">
+                <div class="cat-icon" style="background:#4f46e5"><i data-lucide="smartphone"></i></div>
+                <h4>Electronics</h4>
+                <p>1,240 items</p>
+            </div>
+            <div class="cat-card">
+                <div class="cat-icon" style="background:#ec4899"><i data-lucide="shirt"></i></div>
+                <h4>Fashion</h4>
+                <p>3,500 items</p>
+            </div>
+            <div class="cat-card">
+                <div class="cat-icon" style="background:#10b981"><i data-lucide="leaf"></i></div>
+                <h4>Home & Garden</h4>
+                <p>890 items</p>
+            </div>
+            <div class="cat-card">
+                <div class="cat-icon" style="background:#f59e0b"><i data-lucide="dumbbell"></i></div>
+                <h4>Sports</h4>
+                <p>420 items</p>
+            </div>
+            <div class="cat-card">
+                <div class="cat-icon" style="background:#8b5cf6"><i data-lucide="sparkles"></i></div>
+                <h4>Beauty</h4>
+                <p>2,100 items</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [4] FEATURED PRODUCTS GRID -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="prod-grid">
+                <!-- Prod 1 -->
+                <div class="prod-card">
+                    <div class="prod-img-box" style="background:linear-gradient(135deg, #e0e7ff, #c7d2fe)">
+                        <i data-lucide="watch" style="width:64px;height:64px;color:#4f46e5"></i>
+                    </div>
+                    <h3 class="prod-name">Smart Watch Pro</h3>
+                    <div class="rating">
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-sale">$199</span>
+                        <span class="price-orig">$299</span>
+                    </div>
+                    <div class="btn-add"><i data-lucide="plus"></i> Add to Cart</div>
+                </div>
+                <!-- Prod 2 -->
+                <div class="prod-card">
+                    <div class="prod-img-box" style="background:linear-gradient(135deg, #fef3c7, #fde68a)">
+                        <i data-lucide="headphones" style="width:64px;height:64px;color:#d97706"></i>
+                    </div>
+                    <h3 class="prod-name">Wireless Headphones</h3>
+                    <div class="rating">
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px"></i>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-sale">$149</span>
+                        <span class="price-orig">$249</span>
+                    </div>
+                    <div class="btn-add"><i data-lucide="plus"></i> Add to Cart</div>
+                </div>
+                <!-- Prod 3 -->
+                <div class="prod-card">
+                    <div class="prod-img-box" style="background:linear-gradient(135deg, #d1fae5, #a7f3d0)">
+                        <i data-lucide="zap" style="width:64px;height:64px;color:#059669"></i>
+                    </div>
+                    <h3 class="prod-name">Running Shoes X</h3>
+                    <div class="rating">
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-sale">$89</span>
+                        <span class="price-orig">$129</span>
+                    </div>
+                    <div class="btn-add"><i data-lucide="plus"></i> Add to Cart</div>
+                </div>
+                <!-- Prod 4 -->
+                <div class="prod-card">
+                    <div class="prod-img-box" style="background:linear-gradient(135deg, #e5e7eb, #d1d5db)">
+                        <i data-lucide="monitor" style="width:64px;height:64px;color:#374151"></i>
+                    </div>
+                    <h3 class="prod-name">Laptop Stand Elite</h3>
+                    <div class="rating">
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px"></i>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-sale">$45</span>
+                        <span class="price-orig">$75</span>
+                    </div>
+                    <div class="btn-add"><i data-lucide="plus"></i> Add to Cart</div>
+                </div>
+                <!-- Prod 5 -->
+                <div class="prod-card">
+                    <div class="prod-img-box" style="background:linear-gradient(135deg, #fef2f2, #fee2e2)">
+                        <i data-lucide="coffee" style="width:64px;height:64px;color:#dc2626"></i>
+                    </div>
+                    <h3 class="prod-name">Coffee Maker Max</h3>
+                    <div class="rating">
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-sale">$129</span>
+                        <span class="price-orig">$199</span>
+                    </div>
+                    <div class="btn-add"><i data-lucide="plus"></i> Add to Cart</div>
+                </div>
+                <!-- Prod 6 -->
+                <div class="prod-card">
+                    <div class="prod-img-box" style="background:linear-gradient(135deg, #ede9fe, #ddd6fe)">
+                        <i data-lucide="layers" style="width:64px;height:64px;color:#7c3aed"></i>
+                    </div>
+                    <h3 class="prod-name">Premium Yoga Mat</h3>
+                    <div class="rating">
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                        <i data-lucide="star" style="width:14px"></i>
+                    </div>
+                    <div class="price-box">
+                        <span class="price-sale">$35</span>
+                        <span class="price-orig">$55</span>
+                    </div>
+                    <div class="btn-add"><i data-lucide="plus"></i> Add to Cart</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [5] PROMO BANNER -->
+    <section class="promo-banner">
+        <div class="container promo-content">
+            <h2>FLASH SALE — Up to 70% OFF — Today Only</h2>
+            <div class="timer">
+                <div class="timer-unit">
+                    <div class="timer-val">02</div>
+                    <div class="timer-label">Hours</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-val">34</div>
+                    <div class="timer-label">Mins</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-val">59</div>
+                    <div class="timer-label">Secs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [6] TESTIMONIALS -->
+    <section class="testimonials container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="avatar">JD</div>
+                <h4 class="test-name">John Doe</h4>
+                <div class="rating" style="justify-content:center">
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                </div>
+                <p class="test-text">"The best shopping experience I've had online. Quality is amazing and shipping was super fast!"</p>
+            </div>
+            <div class="test-card">
+                <div class="avatar">AS</div>
+                <h4 class="test-name">Alice Smith</h4>
+                <div class="rating" style="justify-content:center">
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px"></i>
+                </div>
+                <p class="test-text">"Love the variety of products. ShopFlow is now my go-to for all my tech and home needs."</p>
+            </div>
+            <div class="test-card">
+                <div class="avatar">MK</div>
+                <h4 class="test-name">Mike K.</h4>
+                <div class="rating" style="justify-content:center">
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                    <i data-lucide="star" style="width:14px;fill:#fbbf24"></i>
+                </div>
+                <p class="test-text">"Customer service is top-notch. They helped me with my return and it was completely hassle-free."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [7] FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>About ShopFlow</h4>
+                <p>We are dedicated to providing the best products at unbeatable prices. Our mission is to make premium shopping accessible to everyone.</p>
+                <div style="display:flex;gap:1rem">
+                    <i data-lucide="facebook"></i>
+                    <i data-lucide="instagram"></i>
+                    <i data-lucide="twitter"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Fashion</a></li>
+                    <li><a href="#">Home & Garden</a></li>
+                    <li><a href="#">Sports</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to get the latest deals and updates.</p>
+                <div class="newsletter">
+                    <input type="text" placeholder="Email address">
+                    <div class="btn-sq">Join</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopFlow Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

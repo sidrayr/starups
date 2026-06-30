@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Next.js: Debug Client-side",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "Next.js: Debug Server-side",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/node_modules/next/dist/bin/next",
+            "args": [
+                "dev"
+            ],
+            "platform": "node",
+            "runtimeExecutable": "node",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Next.js: Debug Full Stack",
+            "compounds": [
+                "Next.js: Debug Client-side",
+                "Next.js: Debug Server-side"
+            ]
+        }
+    ]
+}
